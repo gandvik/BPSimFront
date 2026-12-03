@@ -1,0 +1,6 @@
+elementid,executiontime,cost,resourceutilization
+Task_Docs,180,90,28
+Task_Risk,120,140,34
+Task_Manual,420,260,48
+Task_Reject,90,60,20
+Task_Offer,180,110,30

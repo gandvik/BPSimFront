@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BPMN тепловая карта</title>
+    <link rel="stylesheet" href="https://unpkg.com/bpmn-js@14.0.0/dist/assets/diagram-js.css" />
+    <link rel="stylesheet" href="https://unpkg.com/bpmn-js@14.0.0/dist/assets/bpmn-font/css/bpmn.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <section class="toolbar" aria-label="Панель выбора метрики тепловой карты">
+      <label>
+        <span>Метрика</span>
+        <select id="metric-select">
+          <option value="executionTime">Время выполнения</option>
+          <option value="cost">Стоимость</option>
+          <option value="resourceUtilization">Загрузка ресурсов</option>
+        </select>
+      </label>
+    </section>
+
+    <div class="legend" id="legend-container">
+      <div class="gradient-bar">
+        <div class="gradient-fill"></div>
+      </div>
+      <div class="legend-labels">
+        <span id="legend-start">Низко</span>
+        <span id="legend-end">Высоко</span>
+      </div>
+    </div>
+
+    <main id="canvas" class="canvas">
+      <div class="empty-state">
+        <h2>Загрузка тепловой карты</h2>
+        <p>Данные будут загружены автоматически из последней симуляции.</p>
+      </div>
+    </main>
+
+    <div id="tooltip" role="tooltip"></div>
+
+    <script src="https://unpkg.com/bpmn-js@14.0.0/dist/bpmn-navigated-viewer.development.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

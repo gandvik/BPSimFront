@@ -1,0 +1,7 @@
+elementid,executiontime,cost,resourceutilization
+Task_Register,240,100,45
+Task_Triage,600,240,72
+Task_Lab,2700,1100,96
+Task_Doctor,1800,1500,89
+Task_Treatment,900,520,64
+Task_Discharge,300,120,38

@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="utf-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpsim="http://www.bpsim.org/schemas/1.0" exporter="ManualEditor" exporterVersion="1.0" id="Definitions_CreditCardDemoCalendarPressure" targetNamespace="http://example.com/bpmn" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath">
+  <process id="Process_Extended_Simulation" name="Расширенный процесс кредитования" isExecutable="false">
+    <startEvent id="StartEvent_1" name="Заявка получена">
+      <outgoing>Flow_To_Parallel</outgoing>
+    </startEvent>
+    <parallelGateway id="Gateway_Parallel" name="Параллельная проверка">
+      <incoming>Flow_To_Parallel</incoming>
+      <outgoing>Flow_Check_History</outgoing>
+      <outgoing>Flow_Wait_Timer</outgoing>
+    </parallelGateway>
+    <task id="Task_Check_History" name="Проверить кредитную историю">
+      <incoming>Flow_Check_History</incoming>
+      <outgoing>Flow_To_Merge</outgoing>
+    </task>
+    <intermediateCatchEvent id="Event_Timer_Wait" name="Ожидание справки (таймер)">
+      <incoming>Flow_Wait_Timer</incoming>
+      <outgoing>Flow_After_Timer</outgoing>
+      <timerEventDefinition>
+        <timeDuration>P1D</timeDuration>
+      </timerEventDefinition>
+    </intermediateCatchEvent>
+    <exclusiveGateway id="Gateway_Exclusive" name="Одобрено?">
+      <incoming>Flow_After_Timer</incoming>
+      <incoming>Flow_To_Merge</incoming>
+      <outgoing>Flow_Approve</outgoing>
+      <outgoing>Flow_Reject</outgoing>
+    </exclusiveGateway>
+    <task id="Task_Manual_Approval" name="Ручное согласование менеджером">
+      <incoming>Flow_Approve</incoming>
+      <outgoing>Flow_To_End_Rej</outgoing>
+    </task>
+    <task id="Task_Reject" name="Отказать клиенту">
+      <incoming>Flow_Reject</incoming>
+      <outgoing>Flow_To_End</outgoing>
+    </task>
+    <endEvent id="EndEvent_1" name="Процесс завершён">
+      <incoming>Flow_To_End</incoming>
+      <incoming>Flow_To_End_Rej</incoming>
+    </endEvent>
+    <sequenceFlow id="Flow_To_Parallel" sourceRef="StartEvent_1" targetRef="Gateway_Parallel" />
+    <sequenceFlow id="Flow_Check_History" sourceRef="Gateway_Parallel" targetRef="Task_Check_History" />
+    <sequenceFlow id="Flow_Wait_Timer" sourceRef="Gateway_Parallel" targetRef="Event_Timer_Wait" />
+    <sequenceFlow id="Flow_After_Timer" sourceRef="Event_Timer_Wait" targetRef="Gateway_Exclusive" />
+    <sequenceFlow id="Flow_To_Merge" sourceRef="Task_Check_History" targetRef="Gateway_Exclusive" />
+    <sequenceFlow id="Flow_Approve" name="Да" sourceRef="Gateway_Exclusive" targetRef="Task_Manual_Approval">
+      <conditionExpression xsi:type="tFormalExpression">0.80</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_Reject" name="Нет" sourceRef="Gateway_Exclusive" targetRef="Task_Reject">
+      <conditionExpression xsi:type="tFormalExpression">0.20</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_To_End" sourceRef="Task_Manual_Approval" targetRef="EndEvent_1" />
+    <sequenceFlow id="Flow_To_End_Rej" sourceRef="Task_Reject" targetRef="EndEvent_1" />
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane bpmnElement="Process_Extended_Simulation" id="BPMNPlane_1">
+      <bpmndi:BPMNShape bpmnElement="StartEvent_1" id="StartEvent_1_gui">
+        <omgdc:Bounds height="36.0" width="36.0" x="90.0" y="200.0" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="24.0" width="120.0" x="48.0" y="246.0" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Gateway_Parallel" id="Gateway_Parallel_gui">
+        <omgdc:Bounds height="50.0" width="50.0" x="210.0" y="193.0" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="42.0" width="120.0" x="175.0" y="250.0" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Task_Check_History" id="Task_Check_History_gui">
+        <omgdc:Bounds height="90.0" width="150.0" x="360.0" y="130.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Event_Timer_Wait" id="Event_Timer_Wait_gui">
+        <omgdc:Bounds height="36.0" width="36.0" x="385.0" y="287.0" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="56.0" width="116.0" x="345.0" y="334.0" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Gateway_Exclusive" id="Gateway_Exclusive_gui">
+        <omgdc:Bounds height="50.0" width="50.0" x="610.0" y="193.0" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="24.0" width="86.0" x="560.0" y="252.0" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Task_Manual_Approval" id="Task_Manual_Approval_gui">
+        <omgdc:Bounds height="90.0" width="170.0" x="780.0" y="110.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Task_Reject" id="Task_Reject_gui">
+        <omgdc:Bounds height="90.0" width="170.0" x="780.0" y="300.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="EndEvent_1" id="EndEvent_1_gui">
+        <omgdc:Bounds height="36.0" width="36.0" x="1040.0" y="207.0" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="42.0" width="96.0" x="1010.0" y="252.0" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="Flow_To_Parallel" id="Flow_To_Parallel_gui">
+        <omgdi:waypoint x="126.0" y="218.0" />
+        <omgdi:waypoint x="210.0" y="218.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_Check_History" id="Flow_Check_History_gui">
+        <omgdi:waypoint x="235.0" y="193.0" />
+        <omgdi:waypoint x="235.0" y="175.0" />
+        <omgdi:waypoint x="360.0" y="175.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_Wait_Timer" id="Flow_Wait_Timer_gui">
+        <omgdi:waypoint x="235.0" y="243.0" />
+        <omgdi:waypoint x="235.0" y="305.0" />
+        <omgdi:waypoint x="385.0" y="305.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_After_Timer" id="Flow_After_Timer_gui">
+        <omgdi:waypoint x="421.0" y="305.0" />
+        <omgdi:waypoint x="555.0" y="305.0" />
+        <omgdi:waypoint x="555.0" y="230.0" />
+        <omgdi:waypoint x="610.0" y="230.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_To_Merge" id="Flow_To_Merge_gui">
+        <omgdi:waypoint x="510.0" y="175.0" />
+        <omgdi:waypoint x="555.0" y="175.0" />
+        <omgdi:waypoint x="555.0" y="205.0" />
+        <omgdi:waypoint x="610.0" y="205.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_Approve" id="Flow_Approve_gui">
+        <omgdi:waypoint x="660.0" y="218.0" />
+        <omgdi:waypoint x="710.0" y="218.0" />
+        <omgdi:waypoint x="710.0" y="155.0" />
+        <omgdi:waypoint x="780.0" y="155.0" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="24.0" x="680.0" y="192.0" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_Reject" id="Flow_Reject_gui">
+        <omgdi:waypoint x="635.0" y="243.0" />
+        <omgdi:waypoint x="635.0" y="345.0" />
+        <omgdi:waypoint x="780.0" y="345.0" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="30.0" x="662.0" y="318.0" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_To_End" id="Flow_To_End_gui">
+        <omgdi:waypoint x="950.0" y="155.0" />
+        <omgdi:waypoint x="1000.0" y="155.0" />
+        <omgdi:waypoint x="1000.0" y="225.0" />
+        <omgdi:waypoint x="1040.0" y="225.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_To_End_Rej" id="Flow_To_End_Rej_gui">
+        <omgdi:waypoint x="950.0" y="345.0" />
+        <omgdi:waypoint x="1000.0" y="345.0" />
+        <omgdi:waypoint x="1000.0" y="225.0" />
+        <omgdi:waypoint x="1040.0" y="225.0" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpsim:Scenario id="Scenario_CreditCardDemoCalendarPressure" name="Credit card demo 04 - resource calendar pressure">
+    <bpsim:ScenarioParameters id="ScenarioParams_1" processInstances="100" beginEvent="StartEvent_1" baseCurrency="EUR">
+      <bpsim:RandomSeed>12345</bpsim:RandomSeed>
+       <bpsim:StartDateTime>2013-07-03T20:11:36Z</bpsim:StartDateTime>
+    </bpsim:ScenarioParameters>
+    <bpsim:CalendarParameters id="CalParams_Default">
+      <bpsim:CalendarId>DEFAULT_TIMETABLE</bpsim:CalendarId>
+      <bpsim:AvailableTime>
+        <bpsim:Duration>P1W</bpsim:Duration>
+        <bpsim:TimeTable>
+          <bpsim:TimeSegment startTime="PT10H" duration="PT4H">
+            <bpsim:WeekDay>MONDAY</bpsim:WeekDay>
+            <bpsim:WeekDay>WEDNESDAY</bpsim:WeekDay>
+            <bpsim:WeekDay>FRIDAY</bpsim:WeekDay>
+          </bpsim:TimeSegment>
+        </bpsim:TimeTable>
+      </bpsim:AvailableTime>
+    </bpsim:CalendarParameters>
+    <bpsim:CalendarParameters id="CalParams_Extended">
+      <bpsim:CalendarId>EXTENDED_TIMETABLE</bpsim:CalendarId>
+      <bpsim:AvailableTime>
+        <bpsim:Duration>P1W</bpsim:Duration>
+        <bpsim:TimeTable>
+          <bpsim:TimeSegment startTime="PT12H" duration="PT4H">
+            <bpsim:WeekDay>TUESDAY</bpsim:WeekDay>
+            <bpsim:WeekDay>THURSDAY</bpsim:WeekDay>
+          </bpsim:TimeSegment>
+        </bpsim:TimeTable>
+      </bpsim:AvailableTime>
+    </bpsim:CalendarParameters>
+    <bpsim:ResourceParameters id="ResParams_Clerk">
+      <bpsim:ResourceId>Res_Clerk</bpsim:ResourceId>
+      <bpsim:ResourceName>Clerk</bpsim:ResourceName>
+      <bpsim:Amount>
+        <bpsim:ParameterValue>
+          <bpsim:FixedValue>1</bpsim:FixedValue>
+        </bpsim:ParameterValue>
+      </bpsim:Amount>
+      <bpsim:CostPerHour>
+        <bpsim:ParameterValue>
+          <bpsim:FixedValue>20.0</bpsim:FixedValue>
+        </bpsim:ParameterValue>
+      </bpsim:CostPerHour>
+      <bpsim:CalendarRef>DEFAULT_TIMETABLE</bpsim:CalendarRef>
+    </bpsim:ResourceParameters>
+    <bpsim:ResourceParameters id="ResParams_Manager">
+      <bpsim:ResourceId>Res_Manager</bpsim:ResourceId>
+      <bpsim:ResourceName>Manager</bpsim:ResourceName>
+      <bpsim:Amount>
+        <bpsim:ParameterValue>
+          <bpsim:FixedValue>1</bpsim:FixedValue>
+        </bpsim:ParameterValue>
+      </bpsim:Amount>
+      <bpsim:CostPerHour>
+        <bpsim:ParameterValue>
+          <bpsim:FixedValue>50.0</bpsim:FixedValue>
+        </bpsim:ParameterValue>
+      </bpsim:CostPerHour>
+      <bpsim:CalendarRef>EXTENDED_TIMETABLE</bpsim:CalendarRef>
+    </bpsim:ResourceParameters>
+    <bpsim:ElementParameters id="ElemParams_CheckHistory" elementRef="Task_Check_History">
+      <bpsim:TimeParameters>
+        <bpsim:Duration>
+          <bpsim:ParameterValue>
+            <bpsim:NormalDistribution mean="600.0" standardDeviation="120.0" />
+          </bpsim:ParameterValue>
+        </bpsim:Duration>
+      </bpsim:TimeParameters>
+      <bpsim:CostParameters>
+        <bpsim:UnitCost>
+          <bpsim:ParameterValue>
+            <bpsim:FixedValue>5.0</bpsim:FixedValue>
+          </bpsim:ParameterValue>
+        </bpsim:UnitCost>
+      </bpsim:CostParameters>
+      <bpsim:ResourceAssignmentExpression>
+        <bpsim:Expression>
+          <bpsim:ParameterValue>
+            <bpsim:StringValue>Res_Clerk</bpsim:StringValue>
+          </bpsim:ParameterValue>
+        </bpsim:Expression>
+      </bpsim:ResourceAssignmentExpression>
+      <bpsim:ResourceUtilization>
+        <bpsim:ParameterValue>
+          <bpsim:FixedValue>85.0</bpsim:FixedValue>
+        </bpsim:ParameterValue>
+      </bpsim:ResourceUtilization>
+    </bpsim:ElementParameters>
+    <bpsim:ElementParameters id="ElemParams_TimerWait" elementRef="Event_Timer_Wait">
+      <bpsim:TimeParameters>
+        <bpsim:Duration>
+          <bpsim:ParameterValue>
+            <bpsim:FixedValue>86400.0</bpsim:FixedValue>
+            <!-- 1 день в секундах -->
+          </bpsim:ParameterValue>
+        </bpsim:Duration>
+      </bpsim:TimeParameters>
+      <bpsim:CostParameters>
+        <bpsim:UnitCost>
+          <bpsim:ParameterValue>
+            <bpsim:FixedValue>0.0</bpsim:FixedValue>
+          </bpsim:ParameterValue>
+        </bpsim:UnitCost>
+      </bpsim:CostParameters>
+    </bpsim:ElementParameters>
+    <bpsim:ElementParameters id="ElemParams_ManualApproval" elementRef="Task_Manual_Approval">
+      <bpsim:TimeParameters>
+        <bpsim:Duration>
+          <bpsim:ParameterValue>
+            <bpsim:NormalDistribution mean="1200.0" standardDeviation="240.0" />
+          </bpsim:ParameterValue>
+        </bpsim:Duration>
+      </bpsim:TimeParameters>
+      <bpsim:CostParameters>
+        <bpsim:UnitCost>
+          <bpsim:ParameterValue>
+            <bpsim:FixedValue>10.0</bpsim:FixedValue>
+          </bpsim:ParameterValue>
+        </bpsim:UnitCost>
+      </bpsim:CostParameters>
+      <bpsim:ResourceAssignmentExpression>
+        <bpsim:Expression>
+          <bpsim:ParameterValue>
+            <bpsim:StringValue>Res_Manager</bpsim:StringValue>
+          </bpsim:ParameterValue>
+        </bpsim:Expression>
+      </bpsim:ResourceAssignmentExpression>
+      <bpsim:ResourceUtilization>
+        <bpsim:ParameterValue>
+          <bpsim:FixedValue>90.0</bpsim:FixedValue>
+        </bpsim:ParameterValue>
+      </bpsim:ResourceUtilization>
+    </bpsim:ElementParameters>
+    <bpsim:ElementParameters id="ElemParams_Reject" elementRef="Task_Reject">
+      <bpsim:TimeParameters>
+        <bpsim:Duration>
+          <bpsim:ParameterValue>
+            <bpsim:FixedValue>10.0</bpsim:FixedValue>
+          </bpsim:ParameterValue>
+        </bpsim:Duration>
+      </bpsim:TimeParameters>
+      <bpsim:CostParameters>
+        <bpsim:UnitCost>
+          <bpsim:ParameterValue>
+            <bpsim:FixedValue>0.0</bpsim:FixedValue>
+          </bpsim:ParameterValue>
+        </bpsim:UnitCost>
+      </bpsim:CostParameters>
+      <bpsim:ResourceAssignmentExpression>
+        <bpsim:Expression>
+          <bpsim:ParameterValue>
+            <bpsim:StringValue>Res_Clerk</bpsim:StringValue>
+          </bpsim:ParameterValue>
+        </bpsim:Expression>
+      </bpsim:ResourceAssignmentExpression>
+      <bpsim:ResourceUtilization>
+        <bpsim:ParameterValue>
+          <bpsim:FixedValue>25.0</bpsim:FixedValue>
+        </bpsim:ParameterValue>
+      </bpsim:ResourceUtilization>
+    </bpsim:ElementParameters>
+    <bpsim:ElementParameters id="ElemParams_XOR" elementRef="Gateway_Exclusive">
+      <bpsim:ControlParameters>
+        <bpsim:Probability></bpsim:Probability>
+      </bpsim:ControlParameters>
+    </bpsim:ElementParameters>
+    <bpsim:ElementParameters id="FlowParams_Approve" elementRef="Flow_Approve">
+      <bpsim:ControlParameters>
+        <bpsim:Probability>
+          <bpsim:ParameterValue>
+            <bpsim:FixedValue>0.80</bpsim:FixedValue>
+          </bpsim:ParameterValue>
+        </bpsim:Probability>
+      </bpsim:ControlParameters>
+    </bpsim:ElementParameters>
+    <bpsim:ElementParameters id="FlowParams_Reject" elementRef="Flow_Reject">
+      <bpsim:ControlParameters>
+        <bpsim:Probability>
+          <bpsim:ParameterValue>
+            <bpsim:FixedValue>0.20</bpsim:FixedValue>
+          </bpsim:ParameterValue>
+        </bpsim:Probability>
+      </bpsim:ControlParameters>
+    </bpsim:ElementParameters>
+  </bpsim:Scenario>
+</definitions>

@@ -1,0 +1,8 @@
+elementid,executiontime,cost,resourceutilization
+Task_CheckInventory,420,180,48
+Task_ApprovePurchase,1800,900,85
+Task_OrderSupplier,600,240,55
+Task_ReceiveGoods,2400,700,92
+Task_QualityCheck,1200,520,80
+Task_UpdateStock,300,100,35
+Task_ReturnSupplier,3600,1300,70

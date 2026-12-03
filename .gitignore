@@ -1,0 +1,14 @@
+*.iml
+
+**/target/
+**/out
+**/.idea/
+**/classes/
+frontend/dist/
+frontend/*.tsbuildinfo
+storage/runs/
+logs/
+
+*.log
+*.log.*
+*.~*

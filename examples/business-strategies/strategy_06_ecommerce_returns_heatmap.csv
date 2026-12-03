@@ -1,0 +1,7 @@
+elementid,executiontime,cost,resourceutilization
+Task_Intake,180,80,35
+Task_Inspect,900,260,82
+Task_Fraud,2400,980,93
+Task_Refund,300,130,46
+Task_Restock,780,240,78
+Task_Dispute,3600,1200,88
